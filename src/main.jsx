@@ -4,12 +4,15 @@ import App from './App.jsx'
 import './index.css'
 
 async function enableMocking() {
-  if (process.env.NODE_ENV !== 'development') {
-    return
-  }
+
   const { worker } = await import('./mocks/browser')
-  // Inicia el Service Worker para interceptar requests 
-  return worker.start()
+
+  return worker.start({
+    serviceWorker: {
+      url: `${import.meta.env.BASE_URL}mockServiceWorker.js`,
+    },
+    onUnhandledRequest: 'bypass',
+  })
 }
 
 enableMocking().then(() => {
